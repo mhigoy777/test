@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pet Feeder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial;
+      background: #121212;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    .card {
+      background: #1e1e1e;
+      padding: 20px;
+      margin: 15px 0;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+
+    input {
+      padding: 10px;
+      font-size: 18px;
+      border-radius: 10px;
+      border: none;
+      margin: 10px 0;
+    }
+
+    button {
+      width: 80%;
+      padding: 15px;
+      margin: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      background: #00c853;
+      color: white;
+    }
+
+    button.secondary {
+      background: #2979ff;
+    }
+
+    button.danger {
+      background: #d50000;
+    }
+
+    #output {
+      margin-top: 15px;
+      font-size: 18px;
+      color: #00e676;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>🐶 Pet Feeder</h2>
+
+<div class="card">
+  <h3>Feed Schedule 1</h3>
+  <input type="time" id="feed1">
+  <br>
+  <button onclick="setFeed1()">Set Feed 1</button>
+</div>
+
+<div class="card">
+  <h3>Feed Schedule 2</h3>
+  <input type="time" id="feed2">
+  <br>
+  <button onclick="setFeed2()">Set Feed 2</button>
+</div>
+
+<div class="card">
+  <h3>Controls</h3>
+  <button class="secondary" onclick="syncTime()">Sync RTC</button>
+  <button class="danger" onclick="manualFeed()">Manual Feed</button>
+</div>
+
+<div class="card">
+  <h3>Last Command</h3>
+  <div id="output">---</div>
+</div>
+
+<script>
+function setFeed1() {
+    let t = document.getElementById("feed1").value;
+    let cmd = "F1:" + t;
+    send(cmd);
+}
+
+function setFeed2() {
+    let t = document.getElementById("feed2").value;
+    let cmd = "F2:" + t;
+    send(cmd);
+}
+
+function syncTime() {
+    let now = new Date();
+    let hh = String(now.getHours()).padStart(2,'0');
+    let mm = String(now.getMinutes()).padStart(2,'0');
+    let ss = String(now.getSeconds()).padStart(2,'0');
+
+    let cmd = `TIME:${hh}:${mm}:${ss}`;
+    send(cmd);
+}
+
+function manualFeed() {
+    send("FEEDNOW");
+}
+
+function send(cmd) {
+    document.getElementById("output").innerText = cmd;
+
+    if (window.AppInventor) {
+        window.AppInventor.setWebViewString(cmd);
+    }
+}
+</script>
+
+</body>
+</html>
